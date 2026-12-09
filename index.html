@@ -6,10 +6,10 @@
 <title>Muhammad Abdullah Zafar Ghauri</title>
 <meta name="description" content="Portfolio of Muhammad Abdullah Zafar Ghauri: research in heat transfer, fluid mechanics and physics-informed machine learning.">
 <style>
-/* Layout: academic homepage. White page, navy rule, one section shown at a time under a sticky ribbon. */
+/* Layout: university profile page. Name band, navy nav bar, portrait sidebar beside a long biography; one section per tab. */
 :root{
   --bg:#FFFFFF; --panel:#F7F8FA; --ink:#1B1F24; --muted:#5B636D; --line:#DADDE2;
-  --accent:#1F3A5F; --accent-soft:#E9EEF5;
+  --accent:#1E3354; --accent-soft:#E9EEF5;
   --serif:"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif;
   color-scheme:light;
 }
@@ -20,44 +20,57 @@ h1,h2,h3,h4{font-family:var(--serif);line-height:1.2;text-wrap:balance;margin:0;
 p{margin:0;max-width:70ch}
 .inner{max-width:68rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-/* Top bar */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.topbar .inner{display:grid;gap:.4rem;padding-block:.9rem 0}
-.brand{font-size:1.15rem;font-weight:700;letter-spacing:.01em;color:var(--ink);text-decoration:none}
-.brand small{display:block;font-weight:400;font-size:.85rem;color:var(--muted);letter-spacing:0}
-.ribbon{display:flex;flex-wrap:wrap;gap:0 1.15rem;margin-bottom:-1px}
-.ribbon a{font-size:.94rem;color:var(--muted);text-decoration:none;padding:.55rem 0 .6rem;border-bottom:2px solid transparent;white-space:nowrap}
-.ribbon a:hover{color:var(--ink)}
-.ribbon a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
-@media (max-width:760px){.ribbon{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ribbon::-webkit-scrollbar{display:none}}
+/* Header: white name band over a navy navigation bar, like a university profile page */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--accent)}
+.masthead{background:var(--bg);border-bottom:1px solid var(--line)}
+.masthead .inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.4rem 2rem;padding-block:1.4rem 1.1rem}
+.brand{text-decoration:none;color:var(--ink);display:grid;gap:.15rem}
+.brand b{font-size:1.55rem;font-weight:700;letter-spacing:.01em;line-height:1.15}
+.brand span{font-size:.98rem;color:var(--muted);font-style:italic}
+.mast-links{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.92rem}
+.mast-links a{color:var(--muted);text-decoration:none}
+.mast-links a:hover{color:var(--accent);text-decoration:underline}
+.navbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--accent)}
+.ribbon{display:flex;flex-wrap:wrap;gap:0}
+.ribbon a{font-size:.93rem;color:#E6ECF4;text-decoration:none;padding:.7rem .55rem;white-space:nowrap;border-bottom:3px solid transparent}
+.ribbon a:first-child{margin-left:-.55rem}
+.ribbon a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.ribbon a[aria-current="page"]{color:#fff;border-bottom-color:#C9A227;font-weight:700}
+@media (max-width:860px){.ribbon{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ribbon::-webkit-scrollbar{display:none}}
 
-main{padding-block:2.5rem 3rem}
+main{padding-block:2.4rem 3.5rem}
 .label{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
 /* Sections as pages */
-main > section{display:grid;gap:1.6rem}
-main > section > .label{color:var(--accent);font-weight:700;border-bottom:1px solid var(--accent);padding-bottom:.4rem}
+main > section{display:grid;gap:1.4rem}
+main > section > .label{display:none}
 main > section > div{min-width:0;display:grid;gap:1.6rem}
-section h2{font-size:1.9rem;font-weight:700}
+section h2{font-size:2rem;font-weight:700;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
 
-/* Home */
-.hero{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
-.avatar{width:8.5rem;aspect-ratio:1;max-width:100%;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 2.4rem var(--serif);letter-spacing:.04em}
-.hero h1{font-size:clamp(2rem,5vw,2.9rem);font-weight:700}
-.hero .tag{font-size:1.2rem;color:var(--muted);margin-top:.5rem}
-.hero .chips{margin-top:1rem}
-.profiles{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.9rem;font-size:.98rem}
-.profiles a{text-decoration:none;border-bottom:1px solid var(--line)}
-.profiles a:hover{border-bottom-color:var(--accent)}
-.bio{display:grid;gap:1rem;font-size:1.12rem}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 2rem}
-.fact h3{font-size:1.05rem;font-weight:700;margin-bottom:.25rem}
-.fact p{font-size:1rem}
-.fact .meta{margin-top:.2rem}
+/* Profile (home) */
+.profile-head{display:grid;gap:.35rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
+.profile-head h1{font-size:clamp(2rem,4.6vw,2.7rem);font-weight:700;line-height:1.1}
+.creds{font-size:1.1rem;color:var(--muted)}
+.profile{display:grid;grid-template-columns:minmax(0,1fr) 17.5rem;gap:2.5rem;align-items:start}
+.bio{display:grid;gap:1.05rem;font-size:1.13rem;line-height:1.7;min-width:0}
+.bio p{max-width:none;text-align:justify;hyphens:auto}
+.bio h3{font-size:1.3rem;font-weight:700;margin-top:1rem}
+.interests{margin:0;padding-left:1.2rem;columns:2;column-gap:2rem}
+.interests li{break-inside:avoid;padding-bottom:.25rem}
+.side{display:grid;gap:1.4rem;position:sticky;top:4rem}
+.portrait{margin:0}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.portrait figcaption{font-size:.85rem;color:var(--muted);font-style:italic;margin-top:.35rem}
+.side-block{display:grid;gap:.35rem;font-size:.98rem}
+.side-block h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;border-bottom:1px solid var(--accent);padding-bottom:.3rem;margin-bottom:.2rem}
+.side-block p{max-width:none}
+.side-block a{overflow-wrap:anywhere}
+.counts{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;margin:0}
+.counts dt{font-weight:700;color:var(--accent);text-align:right;font-variant-numeric:tabular-nums}
+.counts dd{margin:0}
 .explore{display:flex;flex-wrap:wrap;gap:.5rem}
-.explore a{font-size:.95rem;text-decoration:none;border:1px solid var(--line);padding:.35rem .8rem;border-radius:3px;color:var(--ink)}
-.explore a:hover{border-color:var(--accent);color:var(--accent)}
+.explore a{font-size:.95rem;text-decoration:none;border:1px solid var(--accent);padding:.35rem .85rem;border-radius:2px;color:var(--accent)}
+.explore a:hover{background:var(--accent);color:#fff}
 
 /* Shared pieces */
 .chips{display:flex;flex-wrap:wrap;gap:.45rem}
@@ -145,74 +158,92 @@ td:last-child{color:var(--muted);white-space:nowrap;text-align:right}
 .copy{font:inherit;font-size:.85rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:.15rem .6rem;cursor:pointer;border-radius:2px}
 .copy:hover{border-color:var(--accent)}
 
-footer{border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
-footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+footer{background:var(--accent);color:#DCE4EE;font-size:.92rem}
+footer .inner{padding-block:1.8rem 2.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.2rem 2rem}
+footer b{color:#fff;font-size:1.05rem}
+footer a{color:#fff}
+footer p{max-width:none}
+footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-top:.9rem;color:#B9C6D6;font-size:.85rem}
 
-@media (max-width:700px){
-  .hero{grid-template-columns:1fr;gap:1.2rem}
-  .avatar{width:6rem;font-size:1.8rem}
-  .facts,.proj-grid{grid-template-columns:1fr}
-  .contact-row{grid-template-columns:1fr}
-  section h2{font-size:1.6rem}
+@media (max-width:820px){
+  .profile{grid-template-columns:1fr;gap:1.6rem}
+  .side{position:static;grid-template-columns:minmax(0,13rem) minmax(0,1fr);align-items:start}
+  .bio p{text-align:left}
+}
+@media (max-width:520px){
+  .side{grid-template-columns:1fr}
+  .portrait{max-width:15rem}
+  .interests{columns:1}
+  section h2{font-size:1.65rem}
 }
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<header class="topbar">
+<header class="masthead">
   <div class="inner">
-    <a class="brand" href="#about">Muhammad Abdullah Zafar Ghauri<small>Mechanical Engineering · NUST, Islamabad</small></a>
-    <nav class="ribbon" aria-label="Sections">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#under-review">Under review</a><a href="#reports">Reports</a><a href="#community-service">Community service</a><a href="#leadership">Leadership</a><a href="#conferences">Conferences</a><a href="#certifications">Certifications</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
-    </nav>
+    <a class="brand" href="#about"><b>Muhammad Abdullah Zafar Ghauri</b><span>Heat transfer · Fluid mechanics · Physics-informed machine learning</span></a>
+    <div class="mast-links"><a href="https://scholar.google.com/citations?user=k1deaPoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0009-0009-0714-2697" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Muhammad-Abdullah-Zafar-Ghauri" target="_blank" rel="noopener">ResearchGate</a><a href="https://www.linkedin.com/in/muhammad-abdullah-zafar-ghauri-5993b22b7" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
 </header>
+<div class="navbar">
+  <div class="inner">
+    <nav class="ribbon" aria-label="Sections">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#current-research">Current research</a><a href="#reports">Reports</a><a href="#community-service">Community service</a><a href="#leadership">Leadership</a><a href="#conferences">Conferences</a><a href="#certifications">Certifications</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
 
 <main class="inner">
   <section id="about">
     <div>
-      <div class="hero">
-        <div class="avatar" aria-hidden="true">AG</div>
-        <div>
-          <h1>Muhammad Abdullah Zafar Ghauri</h1>
-          <p class="tag">Thermal Engineer at Sinkpath · B.E. Mechanical Engineering, National University of Sciences and Technology (NUST), Islamabad</p>
-          <div class="chips">
-            <span class="chip">Heat transfer</span><span class="chip">Fluid mechanics</span><span class="chip">Physics-informed machine learning</span><span class="chip">Lie symmetry analysis</span><span class="chip">Energy systems</span>
+      <div class="profile-head">
+        <h1>Muhammad Abdullah Zafar Ghauri</h1>
+        <p class="creds">B.E. Mechanical Engineering, NUST · Thermal Engineer, Sinkpath</p>
+      </div>
+      <div class="profile">
+        <div class="bio">
+        <p>Muhammad Abdullah Zafar Ghauri is a mechanical engineer who studies how heat and fluids move, and how far we can trust the numbers we compute about them. He completed his B.E. in Mechanical Engineering at the School of Mechanical and Manufacturing Engineering (SMME), National University of Sciences and Technology (NUST), Islamabad, in 2026. He now works as a Thermal Engineer at Sinkpath in Texas, where he models data center cooling from the chip all the way to the cooling tower, hour by hour across a full year.</p>
+        <p>A good part of his research began as a habit. Through 2025 he worked through the classic problems of convection on his own: the Blasius and Falkner–Skan boundary layers, free convection on a heated plate, heat transfer in slug flow. He wrote each one up as a short report with MATLAB or Maple code, 32 in all, and they are published on this site under <a href="#reports">Reports</a>. Several of those exercises later grew into papers. His von Kármán–Pohlhausen reports on free convection became a linear-stability study in <i>International Communications in Heat and Mass Transfer</i>, and his slug-flow reports became a manuscript on liquid-metal coolants for fusion blankets and Generation-IV reactors.</p>
+        <p>His main line of work, with Dr. Muhammad Safdar, pairs exact analysis with scientific machine learning. He uses Lie symmetry analysis to reduce the equations of non-Newtonian, magnetohydrodynamic and boundary-layer flows to forms that can be solved exactly or nearly so, and then tests those solutions against physics-informed neural networks, the Deep Galerkin Method and spectral solvers. When four independent methods agree to within a hundredth of a percent, he can say which result to trust. When one of them drifts, he can say why. This work has led to first-author papers in <i>Nonlinear Science</i> and <i>International Communications in Heat and Mass Transfer</i>, and to a paper accepted in <i>Physics of Fluids</i>.</p>
+        <p>He has also spent time at the bench. In Dr. Emad Uddin's Fluid Visualization Lab he built and tested piezoelectric energy harvesters in a water tunnel, and found that an inverted C-shaped bluff body with a 120° cut produced 66% more power than the alternatives, work published in <i>Energy</i>. With Dr. Muhammad Asad Javed, who supervised his final-year dissertation on thermodiffusive desalination, he field-tested cooling for solar panels, raising the efficiency of polycrystalline modules by 12–14% (<i>Next Research</i>, 2026). He also co-wrote two chapters, on green hydrogen from hydropower and on biofuels for shipping, accepted for the <i>Handbook of Sustainability of Chemical Processes</i>. Work with researchers at The University of Texas at Austin led to preprints on bifacial solar plants and on cooling data centers in the Gulf, and to an oral presentation at the SNAS Interdisciplinary Research Conference at George Mason University in October 2026. Along the way he worked on aircraft design at NUST's Computational Aeronautics Lab and on statistical physics as a UC Berkeley REYES research intern.</p>
+        <p>Outside the lab, Abdullah writes and speaks. He led the publications teams of the ASME and IMechE student chapters at NUST, wrote the scripts for university events and hosted their closing ceremonies, and ran the publications portfolio for NUST Career Connect 2026 on his own. With his classmates he taught three engineering sessions to 83 girls from low-income families, who built bridges from paper and tape and tested towers for stability, and he helped run a Ramadan iftar drive that fed more than a hundred people.</p>
+        <p>He wants to keep working where exact analysis, careful experiments and machine learning can check one another, especially on cooling, energy conversion and clean water.</p>
+          <h3>Research interests</h3>
+          <ul class="interests">
+            <li>Convective heat transfer and boundary layers</li>
+            <li>Non-Newtonian and magnetohydrodynamic flows</li>
+            <li>Lie symmetry and exact solutions</li>
+            <li>Physics-informed neural networks</li>
+            <li>Hydrodynamic stability</li>
+            <li>Data center and electronics cooling</li>
+            <li>Solar energy and energy harvesting</li>
+            <li>Desalination and water-energy systems</li>
+          </ul>
+          <div class="explore" aria-label="Explore"><a href="#publications">Publications</a><a href="#current-research">Current research</a><a href="#experience">Experience</a><a href="#reports">Research reports</a></div>
+        </div>
+        <aside class="side">
+          <figure class="portrait"><img src="photo.jpg" alt="Portrait of Muhammad Abdullah Zafar Ghauri speaking at a podium" width="640" height="800"></figure>
+          <div class="side-wrap" style="display:grid;gap:1.4rem;min-width:0">
+            <div class="side-block">
+              <h3>Contact</h3>
+              <p><a href="#contact">mazghauri2004@gmail.com</a></p>
+              <p>Islamabad, Pakistan</p>
+            </div>
+            <div class="side-block">
+              <h3>Current position</h3>
+              <p>Thermal Engineer, Sinkpath<br><span style="color:var(--muted);font-style:italic">Oct 2026 – present · Texas, US</span></p>
+            </div>
+            <div class="side-block">
+              <h3>Education</h3>
+              <p>B.E. Mechanical Engineering<br>SMME, NUST, Islamabad<br><span style="color:var(--muted);font-style:italic">2022 – 2026</span></p>
+            </div>
+            <div class="side-block">
+              <h3>Research output</h3>
+              <dl class="counts"><dt data-count="peer">6</dt><dd>Journal articles</dd><dt data-count="chapters">2</dt><dd>Book chapters</dd><dt data-count="preprints">2</dt><dd>Preprints</dd><dt data-count="current">8</dt><dd>Current manuscripts</dd><dt data-count="reports">32</dt><dd>Research reports</dd></dl>
+            </div>
           </div>
-          <div class="profiles"><a href="https://scholar.google.com/citations?user=k1deaPoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0009-0009-0714-2697" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Muhammad-Abdullah-Zafar-Ghauri" target="_blank" rel="noopener">ResearchGate</a><a href="https://www.linkedin.com/in/muhammad-abdullah-zafar-ghauri-5993b22b7" target="_blank" rel="noopener">LinkedIn</a><a href="#contact">Email</a></div>
-        </div>
-      </div>
-
-      <div class="bio">
-        <p>I am a mechanical engineer working where heat transfer, fluid mechanics and scientific machine learning meet. Much of my research uses Lie symmetry analysis to reduce the equations of non-Newtonian, magnetohydrodynamic and boundary-layer flows to forms that can be solved exactly, and then tests those solutions against physics-informed neural networks, the Deep Galerkin Method and spectral solvers.</p>
-        <p>Alongside this analytical work I have run experiments on flow-induced piezoelectric energy harvesters, field-tested cooling for solar panels, and written reviews on green hydrogen, maritime biofuels and data center cooling. I now model data center cooling from chip to facility as a Thermal Engineer at Sinkpath.</p>
-        <p>Outside the lab I have led publications teams for ASME, IMechE and NUST university events, and completed community service projects teaching engineering to young girls and running a Ramadan iftar drive.</p>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><strong>5</strong><span class="label">Journal articles</span></div>
-        <div class="stat"><strong>2</strong><span class="label">Book chapters</span></div>
-        <div class="stat"><strong>6</strong><span class="label">Manuscripts under review</span></div>
-        <div class="stat"><strong>32</strong><span class="label">Research reports</span></div>
-      </div>
-
-      <div class="facts">
-        <div class="fact">
-          <h3>Education</h3>
-          <p>B.E. Mechanical Engineering, School of Mechanical and Manufacturing Engineering, NUST</p>
-          <div class="meta"><span>2022 – 2026</span><span>Islamabad, Pakistan</span></div>
-          <p style="margin-top:.4rem">Dissertation: <i>Numerical Modeling and Experimental Investigation of a Thermodiffusive Desalination System</i>, supervised by Dr. Muhammad Asad Javed.</p>
-        </div>
-        <div class="fact">
-          <h3>Current position</h3>
-          <p>Thermal Engineer, Sinkpath</p>
-          <div class="meta"><span>Oct 2026 – Present</span><span>Texas, United States</span></div>
-          <p style="margin-top:.4rem">Chip-to-facility modeling of hybrid air and liquid data center cooling.</p>
-        </div>
-      </div>
-
-      <div class="explore" aria-label="Explore">
-        <a href="#publications">Read my publications</a><a href="#experience">See my research experience</a><a href="#projects">Browse projects</a><a href="#contact">Get in touch</a>
+        </aside>
       </div>
     </div>
   </section>
@@ -244,7 +275,7 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
           <li>Ran lifecycle and well-to-wake emissions assessments for alternative fuels and energy systems.</li>
           <li>Final-year dissertation: <i>Numerical Modeling and Experimental Investigation of a Thermodiffusive Desalination System</i>, which uses low-grade heat to produce fresh water from saline sources.</li>
         </ul>
-        <p class="outcome"><b>Outputs</b>Natural convection stability paper (<i>Int. Commun. Heat Mass Transfer</i>), PV cooling paper (<i>Next Research</i>), two accepted book chapters, and the liquid-metal heat transfer manuscript under review.</p>
+        <p class="outcome"><b>Outputs</b>Natural convection stability paper (<i>Int. Commun. Heat Mass Transfer</i>), PV cooling paper (<i>Next Research</i>, 2026), two accepted book chapters, and the liquid-metal heat transfer manuscript under review.</p>
       </article>
 
       <article class="entry">
@@ -256,7 +287,7 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
           <li>Studied Maxwell, Casson, second-grade and magnetohydrodynamic flows over stretching sheets, flat plates and channels, deriving Lie similarity transformations for the governing equations.</li>
           <li>Built automated solvers in Maple and Python using homotopy methods, Runge–Kutta–Fehlberg, the Deep Galerkin Method and physics-informed neural networks to cross-check analytical and numerical results.</li>
         </ul>
-        <p class="outcome"><b>Outputs</b>Papers in <i>Nonlinear Science</i> and <i>Int. Commun. Heat Mass Transfer</i>, plus four manuscripts under review.</p>
+        <p class="outcome"><b>Outputs</b>Papers in <i>Nonlinear Science</i>, <i>Int. Commun. Heat Mass Transfer</i> and <i>Physics of Fluids</i> (accepted), plus four manuscripts in progress or under review.</p>
       </article>
 
       <article class="entry">
@@ -265,7 +296,7 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
         <p class="sup">Supervisor: <b>Dr. Emad Uddin</b>, Associate Dean, SMME, NUST</p>
         <div class="pdfs"><a href="https://scholar.google.com/citations?user=EFyJTjkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
         <ul class="sub">
-          <li>Designed, tested, and validated piezoelectric energy harvesters behind different bluff bodies, analyzing water-tunnel and particle image velocimetry data in MATLAB.</li>
+          <li>Designed, tested and validated piezoelectric energy harvesters behind different bluff bodies, analysing water-tunnel and particle image velocimetry data in MATLAB.</li>
           <li>Identified an inverted C-cut cylinder (120° cut angle) as the best bluff body, giving 66% more power than the alternatives.</li>
         </ul>
         <p class="outcome"><b>Outputs</b>Co-authored paper in <i>Energy</i> (2026).</p>
@@ -313,7 +344,7 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
         <article class="proj">
           <div class="proj-head"><span class="venue">Psychrometrics</span><span class="date">Mar – May 2025</span></div>
           <h3>Thermal and HVAC load analysis using the Radiant Load Factor method</h3>
-          <p>Calculated heating and cooling loads for a three-story house in Rawalpindi, covering windows, envelope, equipment, ventilation, and latent loads, in line with ASHRAE standards. Zoned the system to avoid oversizing, targeting ±5% accuracy.</p>
+          <p>Calculated heating and cooling loads for a three-storey house in Rawalpindi, covering windows, envelope, equipment, ventilation and latent loads, in line with ASHRAE standards. Zoned the system to avoid oversizing, targeting ±5% accuracy.</p>
           <p class="team">Team of 5 · Supervisor: Dr. Waqas Khalid</p>
           <div class="chips"><span class="chip">HVAC</span><span class="chip">ASHRAE</span><span class="chip">Building energy</span></div>
           <div class="pdfs"><a href="hvac-rlf-load-analysis.pdf" target="_blank" rel="noopener">Report PDF · 57 pp</a></div>
@@ -322,14 +353,14 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
           <div class="proj-head"><span class="venue">SOLIDWORKS</span><span class="date">Dec 2024</span></div>
           <h3>Design and analysis of a crossplane 4200 cc V8 engine</h3>
           <p class="team">Team of 4 · Supervisor: Dr. Abdullah Jamil</p>
-          < p> Modeled a crossplane V8 crank assembly based on the Maserati F136 R engine, part by part, with 92 mm bore and 79.6 mm stroke. Then ran a static stress analysis of the pistons under peak combustion pressure.</p>
+          <p>Modelled a crossplane V8 crank assembly based on the Maserati F136 R engine, part by part, with 92 mm bore and 79.6 mm stroke. Then ran a static stress analysis of the pistons under peak combustion pressure.</p>
           <div class="chips"><span class="chip">CAD</span><span class="chip">Stress analysis</span><span class="chip">Engines</span></div>
           <div class="pdfs"><a href="crossplane-v8-engine.pdf" target="_blank" rel="noopener">Report PDF · 14 pp</a></div>
         </article>
         <article class="proj">
           <div class="proj-head"><span class="venue">MATLAB</span><span class="date">May 2024</span></div>
           <h3>Brayton cycle power plant with waste heat recovery</h3>
-          <p class="team">Team of 6 . Supervisor: Dr. Muhammad Asad Javed</p>
+          <p class="team">Team of 6</p>
           <p>Designed a regenerative Brayton cycle with intercooling, reheating and waste heat recovery to supply power and heating to a 35-storey office building in Lahore, comparing ideal and real configurations across climates.</p>
           <div class="chips"><span class="chip">Power cycles</span><span class="chip">Waste heat</span></div>
           <div class="pdfs"><a href="brayton-cycle-waste-heat.pdf" target="_blank" rel="noopener">Report PDF · 10 pp</a></div>
@@ -337,7 +368,7 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
         <article class="proj">
           <div class="proj-head"><span class="venue">MATLAB</span><span class="date">Apr – May 2024</span></div>
           <h3>Analysis and optimization of a Rankine cycle</h3>
-          <p class="team">Team of 7 . Supervisor: Dr. Muhammad Asad Javed</p>
+          <p class="team">Team of 7</p>
           <p>Simulated a Rankine cycle to find the boiler and condenser pressures that maximize efficiency, then added superheating, reheating and regeneration, with T-s and P-h diagrams.</p>
           <div class="chips"><span class="chip">Power cycles</span><span class="chip">Optimization</span></div>
           <div class="pdfs"><a href="rankine-cycle-optimization.pdf" target="_blank" rel="noopener">Report PDF · 19 pp</a></div>
@@ -345,8 +376,8 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
         <article class="proj">
           <div class="proj-head"><span class="venue">Ansys Fluent</span><span class="date">Mar – May 2024</span></div>
           <h3>CFD of the NACA 64A-206 airfoil in supersonic flow</h3>
-          <p class="team">Individual report · Supervisor: Dr. Zaib Ali</p>
-          <p>Simulated lift, drag, and shock waves across Reynolds numbers and angles of attack using the k-ω and Spalart–Allmaras turbulence models.</p>
+          <p class="team">Individual report</p>
+          <p>Simulated lift, drag and shock waves across Reynolds numbers and angles of attack using the k-ω and Spalart–Allmaras turbulence models.</p>
           <div class="chips"><span class="chip">CFD</span><span class="chip">Aerodynamics</span></div>
           <div class="pdfs"><a href="naca-64a-206-supersonic-cfd.pdf" target="_blank" rel="noopener">Report PDF · 22 pp</a></div>
         </article>
@@ -359,26 +390,34 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
     <div>
       <h2>Journal articles and preprints</h2>
       <div class="stats">
-        <div class="stat"><strong>5</strong><span class="label">Peer-reviewed articles</span></div>
-        <div class="stat"><strong>2</strong><span class="label">Book chapters, accepted</span></div>
-        <div class="stat"><strong>2</strong><span class="label">Preprints</span></div>
+        <div class="stat"><strong data-count="peer">6</strong><span class="label">Peer-reviewed articles</span></div>
+        <div class="stat"><strong data-count="chapters">2</strong><span class="label">Book chapters, accepted</span></div>
+        <div class="stat"><strong data-count="preprints">2</strong><span class="label">Preprints</span></div>
       </div>
 
-      <h3 class="group">Peer-reviewed <span class="label">5</span></h3>
+      <h3 class="group" data-group="peer">Peer-reviewed <span class="label">6</span></h3>
 
       <article class="pub">
-        <div class="pub-head"><span class="venue">Next Research · Accepted Nov 2026</span><span class="role">Second author</span></div>
+        <div class="pub-head"><span class="venue">Physics of Fluids · Accepted</span><span class="role first">First &amp; corresponding author</span></div>
+        <h4>Lie symmetry and physics-informed machine learning investigation of second grade fluid flow and heat transfer over a stretching sheet</h4>
+        <p class="authors"><b>M.A.Z. Ghauri</b>, M. Usama, M.K. Shahid, M. Safdar, A. Aslam</p>
+        <p class="summary">Models an elastic, polymer-like fluid over a stretching sheet, as in extrusion and fiber spinning. Four solvers plus exact hypergeometric solutions agree on the heat transfer rate to within 0.013%.</p>
+        <p class="ref"><i>Physics of Fluids</i> · Accepted for publication · DOI to follow</p>
+      </article>
+
+      <article class="pub">
+        <div class="pub-head"><span class="venue">Next Research · 2026</span><span class="role">Second author</span></div>
         <h4>Field evaluation and energy gain modeling of photovoltaic modules coupled with evaporative and convective cooling</h4>
         <p class="authors">M.H. Iqbal, <b>M.A.Z. Ghauri</b>, M.S. Nawaz, M.S. Mustafa, A.A. Zaidi, M.A. Javed</p>
-        <p class="summary">Field tests of solar panels with evaporative and convective cooling, backed by an energy-gain model. Cooling raised efficiency by15.98 ± 1.12 % and 14.85 ± 2.59 % in monocrystalline and polycrystalline panels, respectively.</p>
-        <p class="ref"><i>Next Research</i> · Accepted 2 November 2026 · <a class="doi" href="https://doi.org/10.1016/j.nexres.2026.102664" target="_blank" rel="noopener">doi:10.1016/j.nexres.2026.102664</a></p>
+        <p class="summary">Field tests of solar panels with evaporative and convective cooling, backed by an energy-gain model. Cooling raised efficiency by 12–14% for polycrystalline and 9–11% for monocrystalline panels.</p>
+        <p class="ref"><i>Next Research</i> (2026) 102664 · <a class="doi" href="https://doi.org/10.1016/j.nexres.2026.102664" target="_blank" rel="noopener">doi:10.1016/j.nexres.2026.102664</a></p>
       </article>
 
       <article class="pub">
         <div class="pub-head"><span class="venue">Int. Commun. Heat Mass Transfer · 2026</span><span class="role first">First author</span></div>
         <h4>Parametric instability landscapes and regime classification of laminar natural convection over a vertical plate under mixed thermal boundary conditions: A von Kármán–Pohlhausen linear-stability study</h4>
         <p class="authors"><b>M.A.Z. Ghauri</b>, M.A. Zeeshan, M. Safdar, M.A. Javed</p>
-        <p class="summary">Maps when airflow along a heated wall becomes unstable, for walls between the two textbook heating cases. Uses Orr–Sommerfeld stability analysis and physics-informed neural networks to sort the behavior into three instability regimes.</p>
+        <p class="summary">Maps when the airflow rising along a heated wall becomes unstable, for walls that sit between the two textbook heating cases. Uses Orr–Sommerfeld stability analysis and physics-informed neural networks to sort the behaviour into three instability regimes.</p>
         <p class="ref"><i>International Communications in Heat and Mass Transfer</i> 180 (2026) 112622 · <a class="doi" href="https://doi.org/10.1016/j.icheatmasstransfer.2026.112622" target="_blank" rel="noopener">doi:10.1016/j.icheatmasstransfer.2026.112622</a></p>
       </article>
 
@@ -406,7 +445,7 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
         <p class="ref"><i>Energy</i> 345 (2026) 140241 · <a class="doi" href="https://doi.org/10.1016/j.energy.2026.140241" target="_blank" rel="noopener">doi:10.1016/j.energy.2026.140241</a></p>
       </article>
 
-      <h3 class="group">Book chapters <span class="label">2 · Accepted</span></h3>
+      <h3 class="group" data-group="chapters">Book chapters <span class="label">2 · Accepted</span></h3>
 
       <article class="pub">
         <div class="pub-head"><span class="venue">Book chapter · Accepted · 2027</span><span class="role first">First author</span></div>
@@ -424,14 +463,8 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
         <p class="ref">In <i>Handbook of Sustainability of Chemical Processes</i> · Expected March 2027 · DOI to follow</p>
       </article>
 
-      <h3 class="group">Preprints <span class="label">4 · SSRN</span></h3>
-<article class="pub">
-        <div class="pub-head"><span class="venue">Under review · Research Article</span><span class="role">Second author</span></div>
-        <h4>District heating networks as sinks for waste heat from AI data centers across 26 cities, three cooling types and future climates</h4>
-        <p class="authors">M. Usama, <b>M.A.Z. Ghauri</b></p>
-        <p class="summary">Develops a case study investigating district heating networks for waste heat across 26 countries. Considers Asia, Europe, and North America, involving air-cooling, liquid cooling, and hybrid cooling. </p>
-    <p class="ref">With The University of Texas at Austin · <a class="doi" href="https://dx.doi.org/10.2139/ssrn.7681798" target="_blank" rel="noopener">https://ssrn.com/abstract=7681798</a></p>
-      </article>
+      <h3 class="group" data-group="preprints">Preprints <span class="label">2 · SSRN</span></h3>
+
       <article class="pub">
         <div class="pub-head"><span class="venue">SSRN preprint · Oct 2026</span><span class="role">Second author</span></div>
         <h4>Data center cooling in the Gulf states: a review of climate constraints, deployment, energy, and water</h4>
@@ -439,13 +472,7 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
         <p class="summary">The first review to bring together climate, deployment, power, cooling, water and waste-heat data for data centers in the six Gulf states. It finds warm-water liquid cooling the most promising way to avoid both chillers and water use for most of the year.</p>
         <p class="ref">With The University of Texas at Austin · <a class="doi" href="https://ssrn.com/abstract=7650703" target="_blank" rel="noopener">ssrn.com/abstract=7650703</a></p>
       </article>
-<article class="pub">
-        <div class="pub-head"><span class="venue">Under review · Review article</span><span class="role">Second author</span></div>
-        <h4>Data center expansion as a new competitor for agricultural water, energy and land</h4>
-        <p class="authors">M. Usama, <b>M.A.Z. Ghauri</b>, Z. Ali, M.C. Ndukwu</p>
-        <p class="summary">Reviews 61 studies and models how data center growth competes with farming for water and power. Data center water use could reach 1,460 billion liters by 2030, and US demand growth could add USD 150–730 million a year to irrigation pumping costs.</p>
- <p class="ref">With The University of Texas at Austin · <a class="doi" href="https://dx.doi.org/10.2139/ssrn.7703039" target="_blank" rel="noopener">https://ssrn.com/abstract=7703039</a></p>    
-</article>
+
       <article class="pub">
         <div class="pub-head"><span class="venue">SSRN preprint · Aug 2026</span><span class="role">Second author</span></div>
         <h4>Where to treat the ground: optimal placement and coverage of reflective ground treatment in bifacial photovoltaic plants</h4>
@@ -456,66 +483,73 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
     </div>
   </section>
 
-  <section id="under-review">
-    <span class="label">Under Review</span>
+  <section id="current-research">
+    <span class="label">Current Research</span>
     <div>
       <h2>Current research</h2>
-      <p>Manuscripts submitted, currently in peer review, and expected to be submitted.</p>
+      <p>Manuscripts in peer review, and research articles in preparation.</p>
 
-      <h3 class="group">Journal manuscripts <span class="label">10</span></h3>
-
-      
-<article class="pub">
-        <div class="pub-head"><span class="venue">Under review · Research Article </span><span class="role">Second author</span></div>
-        <h4>How warm-water liquid cooling enables free cooling: a case study of data center cooling in Singapore</h4>
-        <p class="authors">M. Usama, <b>M.A.Z. Ghauri</b>, A. Oswal</p>
-        <p class="summary">Case study on warm-water cooling and its role in promoting free cooling for Singapore modeled for a 4 MW IT load in a data center</p>
-      </article>
+      <h3 class="group" data-group="current">Under review <span class="label">3</span></h3>
 
       <article class="pub">
-        <div class="pub-head"><span class="venue">Under review · Research Article</span><span class="role">First &amp; corresponding author</span></div>
-        <h4>Effect of non-condensable gas on the operating limits, energy use and water use of sealed two-phase immersion cooling in data centers</h4>
-          <p class="authors"><b>M.A.Z. Ghauri</b>, M. Usama, A. Oswal</p>
-        <p class="summary">An immersion-cooled data center was modeled while accounting for non-condesable gases impacting the operating limits of an immersion tank more than the boiling point. The tank reaches its relief pressure long before the electronics start overheating, and halving the trapped air volume cuts data hall energy use by 42% and water use by 56%. </p>
-      </article>
-    
-      <article class="pub">
-        <div class="pub-head"><span class="venue">Under review . Research Article</span><span class="role first">First &amp; corresponding author</span></div>
-        <h4>Lie symmetry and physics-informed machine learning analysis of flow and heat transfer characteristics of a second grade fluid over horizontal stretching sheet subjected to prescribed temperature conditions</h4>
-        <p class="authors"><b>M.A.Z. Ghauri</b>, M. Usama, M.K. Shahid, M. Safdar, A. Aslam</p>
-        <p class="summary">Models an elastic polymer-like fluid over a stretching sheet, as in extrusion and fiber spinning. Four solvers plus exact hypergeometric solutions agree on the heat transfer rate to within 0.013%.</p>
-      </article>
-      
-      <article class="pub">
-        <div class="pub-head"><span class="venue">Under review . Research Article</span><span class="role first">First author</span></div>
+        <div class="pub-head"><span class="venue">Under review</span><span class="role first">First author</span></div>
         <h4>Unified Graetz-type solutions for thermal entry region heat transfer of liquid metals under slug flow with volumetric internal heat generation and PINN validation</h4>
         <p class="authors"><b>M.A.Z. Ghauri</b>, M. Safdar, K.F. Iqbal, M.A. Javed</p>
         <p class="summary">Exact solutions for liquid-metal coolants heating up in tubes, channels and annular ducts with internal heat generation, as in fusion blankets and Generation-IV reactors. Physics-informed neural networks confirm the solutions and also recover unknown heat sources.</p>
       </article>
 
+      <article class="pub">
+        <div class="pub-head"><span class="venue">Under review · Review article</span><span class="role">Second author</span></div>
+        <h4>Data center expansion as a new competitor for agricultural water, energy and land</h4>
+        <p class="authors">M. Usama, <b>M.A.Z. Ghauri</b>, Z. Ali, M.C. Ndukwu</p>
+        <p class="summary">Reviews 61 studies and models how data center growth competes with farming for water and power. Data center water use could reach 1,460 billion liters by 2030, and US demand growth could add USD 150–730 million a year to irrigation pumping costs.</p>
+      </article>
 
       <article class="pub">
-        <div class="pub-head"><span class="venue">Submission pending . Research Article</span><span class="role first">First &amp; corresponding author</span></div>
+        <div class="pub-head"><span class="venue">Applied Thermal Engineering · Under review</span><span class="role">Second author</span></div>
+        <h4>How warm-water liquid cooling enables free cooling: a case study of data center cooling in Singapore</h4>
+        <p class="authors">M. Usama, <b>M.A.Z. Ghauri</b>, A. Oswal</p>
+        <p class="summary">An hour-by-hour, full-year model of a Singapore data center comparing air-cooled and liquid-cooled data halls on the same cooling plant. The air-cooled hall gets no free cooling, while warm-water liquid cooling lets the economizer carry 98.3% of the heat and cuts cooling energy by 72.7%. Running the economizer and chiller together uses 24% less cooling energy than switching between them.</p>
+      </article>
+
+      <h3 class="group" data-group="current">Research in progress <span class="label">5</span></h3>
+
+      <article class="pub">
+        <div class="pub-head"><span class="venue">Research in progress · Research article</span><span class="role first">First &amp; corresponding author</span></div>
         <h4>Physics-informed investigation of exact solutions for slip flow over flat plate subjected to constant heat flux using Lie symmetry analysis</h4>
         <p class="authors"><b>M.A.Z. Ghauri</b>, M. Safdar</p>
         <p class="summary">Exact solutions in modified Bessel functions for a heated plate with flow through the wall, cross-checked with a Chebyshev spectral method and a neural network that needs no training data.</p>
       </article>
 
       <article class="pub">
-        <div class="pub-head"><span class="venue">Submission pending . Research Article</span><span class="role first">First &amp; corresponding author</span></div>
+        <div class="pub-head"><span class="venue">Submission pending · Research article</span><span class="role first">First &amp; corresponding author</span></div>
         <h4>Lie symmetry and physics-informed machine learning analysis of magnetohydrodynamic boundary layer flow about inclined flat plate subjected to convective boundary conditions</h4>
         <p class="authors"><b>M.A.Z. Ghauri</b>, M. Safdar</p>
         <p class="summary">Magnetically controlled flow over a tilted heated plate, solved four ways. Three methods (PINNs, Deep Galerkin and shooting) agree to within 0.1%, while the homotopy method drifts under strong buoyancy.</p>
       </article>
 
-       <article class="pub">
-        <div class="pub-head"><span class="venue">Research in progress . Researh Article</span><span class="role first">First &amp; corresponding author</span></div>
+      <article class="pub">
+        <div class="pub-head"><span class="venue">Research in progress · Research article</span><span class="role first">First &amp; corresponding author</span></div>
         <h4>Lie symmetry analysis and physics-informed investigation of Casson fluid over elongated sheet subjected to thermal radiation</h4>
-        <p class="authors"><b>M.A.Z. Ghauri</b>, M.T. Nasir, M.Zain ul Abideen</p>
+        <p class="authors"><b>M.A.Z. Ghauri</b>, M.T. Nasir, M.Z. ul Abideen</p>
         <p class="summary">Derives the governing equations for a non-Newtonian fluid over a porous, radiating stretching sheet from symmetry analysis instead of assuming them. Spectral and neural-network solvers agree to within 0.01% in most cases.</p>
       </article>
-      
-    </div>
+
+      <article class="pub">
+        <div class="pub-head"><span class="venue">Proposed study · Research article</span><span class="role first">Sole &amp; corresponding author</span></div>
+        <h4>Instability of natural convection on a vertical plate with a Robin wall: exact base states versus integral profiles</h4>
+        <p class="authors"><b>M.A.Z. Ghauri</b></p>
+        <p class="summary">Proposes a linear stability study of a uniformly heated vertical plate that also loses heat from its back face, a case that sits between the textbook constant-flux and constant-temperature walls. The plan is to compute exact non-similar base states, use an adjoint to separate the effect of the wall condition from that of the base flow, and test how well the integral profiles used in design predict where instability begins.</p>
+      </article>
+
+      <article class="pub">
+        <div class="pub-head"><span class="venue">Proposed study · Research article</span><span class="role first">Sole &amp; corresponding author</span></div>
+        <h4>Lie symmetries of natural convection on a vertical plate with general thermal wall laws: group classification, closed-form invariant solutions and a local invariant approximation</h4>
+        <p class="authors"><b>M.A.Z. Ghauri</b></p>
+        <p class="summary">Proposes a Lie group classification of the free-convection boundary layer to find which thermal wall laws, including heat loss to the surroundings, allow similarity solutions. The aim is to build closed-form invariant solutions from the classification, use them as a more accurate alternative to local similarity, and carry them into a stability map for air and water.</p>
+      </article>
+
+          </div>
   </section>
 
   <section id="reports">
@@ -524,7 +558,7 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
       <h2>Self-directed analyses</h2>
       <p>Short studies I worked through on my own to learn methods in heat transfer, fluid mechanics and mass transport. Several reproduce textbook problems or published results, and the sources are cited in each report. Every report opens as a PDF.</p>
       <div class="stats">
-        <div class="stat"><strong>32</strong><span class="label">Reports (PDF)</span></div>
+        <div class="stat"><strong data-count="reports">32</strong><span class="label">Reports (PDF)</span></div>
         <div class="stat"><strong>Feb–Aug</strong><span class="label">2025</span></div>
         <div class="stat"><strong>4</strong><span class="label">Tools: MATLAB, Maple, Octave, EES</span></div>
       </div>
@@ -785,23 +819,60 @@ footer .inner{padding-block:1.2rem 2rem;display:flex;flex-wrap:wrap;justify-cont
 </main>
 
 <footer>
-  <div class="inner"><span>© 2026 Muhammad Abdullah Zafar Ghauri</span><span>Last updated November 2026</span></div>
+  <div class="inner">
+    <div><b>Muhammad Abdullah Zafar Ghauri</b><p>Mechanical Engineer · Islamabad, Pakistan</p></div>
+    <div><p>Email: <a href="#contact">mazghauri2004@gmail.com</a></p><p><a href="https://scholar.google.com/citations?user=k1deaPoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0009-0009-0714-2697" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/muhammad-abdullah-zafar-ghauri-5993b22b7" target="_blank" rel="noopener">LinkedIn</a></p></div>
+    <p class="fine">© 2026 Muhammad Abdullah Zafar Ghauri · Last updated December 2026</p>
+  </div>
 </footer>
 
 <script>
+/* Counters update themselves: every number below is recounted from the cards on the page. */
 (function(){
-  var ids=[].map.call(document.querySelectorAll('main > section'),function(s){return s.id});
+  var ITEM='article, li.rep';
+  var totals={};
+  document.querySelectorAll('h3.group').forEach(function(h){
+    var n=0, el=h.nextElementSibling;
+    while(el && !(el.matches('h3.group'))){
+      n += el.matches(ITEM) ? 1 : el.querySelectorAll(ITEM).length;
+      el=el.nextElementSibling;
+    }
+    var lab=h.querySelector('.label');
+    if(lab) lab.textContent=lab.textContent.replace(/^\s*\d+/, n);
+    var g=h.dataset.group;
+    if(g) totals[g]=(totals[g]||0)+n;
+  });
+  var rep=document.getElementById('reports');
+  if(rep){
+    totals.reports=rep.querySelectorAll('a[href$=".pdf"]').length;
+    rep.querySelectorAll('.filter').forEach(function(b){
+      var f=b.dataset.f, sp=b.querySelector('span'); if(!sp) return;
+      sp.textContent = f==='all' ? rep.querySelectorAll('li.rep').length
+        : rep.querySelectorAll('.rep-group[data-topic="'+f+'"] li.rep').length;
+    });
+  }
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var k=el.dataset.count; if(k in totals) el.textContent=totals[k];
+  });
+})();
+</script>
+<script>
+(function(){
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  var secs=document.querySelectorAll('main > section');
+  secs.forEach(function(s){s.dataset.page=s.id;s.removeAttribute('id')});
+  var ids=[].map.call(secs,function(s){return s.dataset.page});
   function show(){
     var id=(location.hash||'').slice(1);
     if(ids.indexOf(id)<0) id='about';
-    document.querySelectorAll('main > section').forEach(function(s){s.hidden=(s.id!==id)});
+    secs.forEach(function(s){s.hidden=(s.dataset.page!==id)});
     document.querySelectorAll('.ribbon a').forEach(function(a){
       if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','page');var r=a.parentNode;if(r.scrollWidth>r.clientWidth){r.scrollLeft=a.offsetLeft-r.offsetLeft-24}}
       else a.removeAttribute('aria-current');
     });
     var t=document.querySelector('.ribbon a[aria-current]');
     document.title=(id==='about'?'':(t?t.textContent+' · ':''))+'Muhammad Abdullah Zafar Ghauri';
-    window.scrollTo(0,0);
+    window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0)});
   }
   window.addEventListener('hashchange',show); show();
 })();
