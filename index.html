@@ -30,6 +30,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mast-links{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.92rem}
 .mast-links a{color:var(--muted);text-decoration:none}
 .mast-links a:hover{color:var(--accent);text-decoration:underline}
+.mast-links a.pdf-btn{color:#fff;background:var(--accent);padding:.2rem .7rem;border-radius:3px}
+.mast-links a.pdf-btn:hover{color:#fff;background:#14243D;text-decoration:none}
+@media print{
+  .navbar,.filters,.pdf-btn,.skip{display:none!important}
+  main > section[hidden]{display:block!important}
+  main > section{break-before:page}
+  main > section:first-of-type{break-before:auto}
+  article,.entry,.pub,.proj,li.rep,.stat,.certs li{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:14mm 12mm 16mm}
+}
 .navbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--accent)}
 .ribbon{display:flex;flex-wrap:wrap;gap:0}
 .ribbon a{font-size:.93rem;color:#E6ECF4;text-decoration:none;padding:.7rem .55rem;white-space:nowrap;border-bottom:3px solid transparent}
@@ -183,7 +195,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-
 <header class="masthead">
   <div class="inner">
     <a class="brand" href="#about"><b>Muhammad Abdullah Zafar Ghauri</b><span>Heat transfer · Fluid mechanics · Physics-informed machine learning</span></a>
-    <div class="mast-links"><a href="https://scholar.google.com/citations?user=k1deaPoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0009-0009-0714-2697" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Muhammad-Abdullah-Zafar-Ghauri" target="_blank" rel="noopener">ResearchGate</a><a href="https://www.linkedin.com/in/muhammad-abdullah-zafar-ghauri-5993b22b7" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="mast-links"><a href="https://scholar.google.com/citations?user=k1deaPoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0009-0009-0714-2697" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Muhammad-Abdullah-Zafar-Ghauri" target="_blank" rel="noopener">ResearchGate</a><a href="https://www.linkedin.com/in/muhammad-abdullah-zafar-ghauri-5993b22b7" target="_blank" rel="noopener">LinkedIn</a><a class="pdf-btn" href="Ghauri-Portfolio.pdf" download="Ghauri-Portfolio.pdf">Download PDF</a></div>
   </div>
 </header>
 <div class="navbar">
@@ -205,7 +217,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-
         <div class="bio">
         <p>Muhammad Abdullah Zafar Ghauri is a mechanical engineer who studies how heat and fluids move, and how far we can trust the numbers we compute about them. He completed his B.E. in Mechanical Engineering at the School of Mechanical and Manufacturing Engineering (SMME), National University of Sciences and Technology (NUST), Islamabad, in 2026. He now works as a Thermal Engineer at Sinkpath in Texas, where he models data center cooling from the chip all the way to the cooling tower, hour by hour across a full year.</p>
         <p>A good part of his research began as a habit. Through 2025 he worked through the classic problems of convection on his own: the Blasius and Falkner–Skan boundary layers, free convection on a heated plate, heat transfer in slug flow. He wrote each one up as a short report with MATLAB or Maple code, 32 in all, and they are published on this site under <a href="#reports">Reports</a>. Several of those exercises later grew into papers. His von Kármán–Pohlhausen reports on free convection became a linear-stability study in <i>International Communications in Heat and Mass Transfer</i>, and his slug-flow reports became a manuscript on liquid-metal coolants for fusion blankets and Generation-IV reactors.</p>
-        <p>His main line of work, with Dr. Muhammad Safdar, pairs exact analysis with scientific machine learning. He uses Lie symmetry analysis to reduce the equations of non-Newtonian, magnetohydrodynamic and boundary-layer flows to forms that can be solved exactly or nearly so, and then tests those solutions against physics-informed neural networks, the Deep Galerkin Method and spectral solvers. When four independent methods agree to within a hundredth of a percent, he can say which result to trust. When one of them drifts, he can say why. This work has led to first-author papers in <i>Nonlinear Science</i> and <i>International Communications in Heat and Mass Transfer</i>, and to a paper accepted in <i>Physics of Fluids</i>.</p>
+        <p>His main line of work, with Dr. Muhammad Safdar, pairs exact analysis with scientific machine learning. He uses Lie symmetry analysis to reduce the equations of non-Newtonian, magnetohydrodynamic and boundary-layer flows to forms that can be solved exactly or nearly so, and then tests those solutions against physics-informed neural networks, the Deep Galerkin Method and spectral solvers. When four independent methods agree to within a hundredth of a percent, he can say which result to trust. When one of them drifts, he can say why. This work has led to first-author papers in <i>Nonlinear Science</i> and <i>International Communications in Heat and Mass Transfer</i>, and to a paper published in <i>Physics of Fluids</i>.</p>
         <p>He has also spent time at the bench. In Dr. Emad Uddin's Fluid Visualization Lab he built and tested piezoelectric energy harvesters in a water tunnel, and found that an inverted C-shaped bluff body with a 120° cut produced 66% more power than the alternatives, work published in <i>Energy</i>. With Dr. Muhammad Asad Javed, who supervised his final-year dissertation on thermodiffusive desalination, he field-tested cooling for solar panels, raising the efficiency of monocrystalline and polycrystalline modules by 15.98 ± 1.12% and 14.85 ± 2.59% (<i>Next Research</i>, 2026). He also co-wrote two chapters, on green hydrogen from hydropower and on biofuels for shipping, accepted for the <i>Handbook of Sustainability of Chemical Processes</i>. Work with researchers at The University of Texas at Austin led to preprints on bifacial solar plants and on cooling data centers in the Gulf, and to an oral presentation at the SNAS Interdisciplinary Research Conference at George Mason University in October 2026. Along the way he worked on aircraft design at NUST's Computational Aeronautics Lab and on statistical physics as a UC Berkeley REYES research intern.</p>
         <p>Outside the lab, Abdullah writes and speaks. He led the publications teams of the ASME and IMechE student chapters at NUST, wrote the scripts for university events and hosted their closing ceremonies, and ran the publications portfolio for NUST Career Connect 2026 on his own. With his classmates he taught three engineering sessions to 83 girls from low-income families, who built bridges from paper and tape and tested towers for stability, and he helped run a Ramadan iftar drive that fed more than a hundred people.</p>
         <p>He wants to keep working where exact analysis, careful experiments and machine learning can check one another, especially on cooling, energy conversion and clean water.</p>
@@ -287,7 +299,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-
           <li>Studied Maxwell, Casson, second-grade and magnetohydrodynamic flows over stretching sheets, flat plates and channels, deriving Lie similarity transformations for the governing equations.</li>
           <li>Built automated solvers in Maple and Python using homotopy methods, Runge–Kutta–Fehlberg, the Deep Galerkin Method and physics-informed neural networks to cross-check analytical and numerical results.</li>
         </ul>
-        <p class="outcome"><b>Outputs</b>Papers in <i>Nonlinear Science</i>, <i>Int. Commun. Heat Mass Transfer</i> and <i>Physics of Fluids</i> (accepted), plus four manuscripts in progress or under review.</p>
+        <p class="outcome"><b>Outputs</b>Papers in <i>Nonlinear Science</i>, <i>Int. Commun. Heat Mass Transfer</i> and <i>Physics of Fluids</i>, plus four manuscripts in progress or under review.</p>
       </article>
 
       <article class="entry">
@@ -398,11 +410,11 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-
       <h3 class="group" data-group="peer">Peer-reviewed <span class="label">6</span></h3>
 
       <article class="pub">
-        <div class="pub-head"><span class="venue">Physics of Fluids · Accepted</span><span class="role first">First &amp; corresponding author</span></div>
+        <div class="pub-head"><span class="venue">Physics of Fluids · 2026</span><span class="role first">First &amp; corresponding author</span></div>
         <h4>Lie symmetry and physics-informed machine learning investigation of second grade fluid flow and heat transfer over a stretching sheet</h4>
         <p class="authors"><b>M.A.Z. Ghauri</b>, M. Usama, M.K. Shahid, M. Safdar, A. Aslam</p>
         <p class="summary">Models an elastic, polymer-like fluid over a stretching sheet, as in extrusion and fiber spinning. Four solvers plus exact hypergeometric solutions agree on the heat transfer rate to within 0.013%.</p>
-        <p class="ref"><i>Physics of Fluids</i> · Accepted for publication · DOI to follow</p>
+        <p class="ref"><i>Physics of Fluids</i> 38 (2026) 123117 · <a class="doi" href="https://doi.org/10.1063/5.0365254" target="_blank" rel="noopener">doi:10.1063/5.0365254</a></p>
       </article>
 
       <article class="pub">
