@@ -30,18 +30,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mast-links{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.92rem}
 .mast-links a{color:var(--muted);text-decoration:none}
 .mast-links a:hover{color:var(--accent);text-decoration:underline}
-.mast-links a.pdf-btn{color:#fff;background:var(--accent);padding:.2rem .7rem;border-radius:3px}
-.mast-links a.pdf-btn:hover{color:#fff;background:#14243D;text-decoration:none}
-@media print{
-  .navbar,.filters,.pdf-btn,.skip{display:none!important}
-  main > section[hidden]{display:block!important}
-  main > section{break-before:page}
-  main > section:first-of-type{break-before:auto}
-  article,.entry,.pub,.proj,li.rep,.stat,.certs li{break-inside:avoid}
-  h2,h3{break-after:avoid}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  @page{size:A4;margin:14mm 12mm 16mm}
-}
+.pdf-btn{font:inherit;color:#fff;background:var(--accent);border:0;padding:.2rem .7rem;border-radius:3px;cursor:pointer}
+.pdf-btn:hover{background:#14243D}
+
 .navbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--accent)}
 .ribbon{display:flex;flex-wrap:wrap;gap:0}
 .ribbon a{font-size:.93rem;color:#E6ECF4;text-decoration:none;padding:.7rem .55rem;white-space:nowrap;border-bottom:3px solid transparent}
@@ -188,6 +179,20 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-
   .interests{columns:1}
   section h2{font-size:1.65rem}
 }
+@media print{
+  html{font-size:13px}
+  .navbar,.filters,.pdf-btn,.skip,.copy,.explore{display:none!important}
+  main > section[hidden]{display:block!important}
+  .rep-group[hidden]{display:grid!important}
+  .profile{grid-template-columns:minmax(0,1fr) 17.5rem!important;gap:2rem!important}
+  .side{position:static!important;grid-template-columns:1fr!important}
+  main > section{break-before:page}
+  main > section:first-of-type{break-before:auto}
+  article,.entry,.pub,.proj,li.rep,.stat,.certs li{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:14mm 12mm 16mm}
+}
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -195,7 +200,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-
 <header class="masthead">
   <div class="inner">
     <a class="brand" href="#about"><b>Muhammad Abdullah Zafar Ghauri</b><span>Heat transfer · Fluid mechanics · Physics-informed machine learning</span></a>
-    <div class="mast-links"><a href="https://scholar.google.com/citations?user=k1deaPoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0009-0009-0714-2697" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Muhammad-Abdullah-Zafar-Ghauri" target="_blank" rel="noopener">ResearchGate</a><a href="https://www.linkedin.com/in/muhammad-abdullah-zafar-ghauri-5993b22b7" target="_blank" rel="noopener">LinkedIn</a><a class="pdf-btn" href="Ghauri-Portfolio.pdf" download="Ghauri-Portfolio.pdf">Download PDF</a></div>
+    <div class="mast-links"><a href="https://scholar.google.com/citations?user=k1deaPoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0009-0009-0714-2697" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Muhammad-Abdullah-Zafar-Ghauri" target="_blank" rel="noopener">ResearchGate</a><a href="https://www.linkedin.com/in/muhammad-abdullah-zafar-ghauri-5993b22b7" target="_blank" rel="noopener">LinkedIn</a><button type="button" class="pdf-btn" onclick="window.print()" title="Opens the print dialog. Choose Save as PDF as the destination.">Download PDF</button></div>
   </div>
 </header>
 <div class="navbar">
